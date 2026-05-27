@@ -8,17 +8,28 @@
     <div class="col-lg-8 my-3">
       <h1 class="text-center">Agenda</h1>
       <p class="lead text-center">Bem-vindo à sua agenda!</p>
+
       <%- include('includes/messages') %>
+      <% if(contatos.length >0) { %>
+
       <div class="responsive-table">
       <table class="table my-3">
+        <% contatos.forEach(contato => { %>
         <tr>
-          <td>Naldo</td>
-          <td>Santiago</td>
-          <td>85989636963</td>
-          <td>naldo@estudo.com</td>
+          <td><%= contato.nome %></td>
+          <td><%= contato.sobrenome %></td>
+          <td><%= contato.telefone %></td>
+          <td><%= contato.email %></td>
+          <td><a href="/contato/index/<%= contato._id %>">Editar</a></td>
+          <td><a class="text-danger" href="/contato/delete/<%= contato._id %>">Excluir</a></td>
+
         </tr>
+        <%  }) %>
       </table>  
       </div>
+      <% } else { %>
+        <p class="text-center">Nenhum contato encontrado.</p>
+      <% } %>
     </div>
 
     <div class="col-lg-2"></div>
